@@ -3,41 +3,51 @@
     "name": "YoungMenu",
     "owner": "onnich",
     "slug": "YoungMenu",
-    "version": "4.9.9",
+    "version": "5.0.0",
+    "scheme": "youngmenu",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.youngmenu"
+      "bundleIdentifier": "com.youngmenu",
+      "associatedDomains": ["applinks:youngmenu.com"],
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#F2EEE8"
       },
-      "versionCode": 19,
-      "package": "com.youngmenu"
+      "versionCode": 20,
+      "package": "com.youngmenu",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "youngmenu.com", "pathPrefix": "/store" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "1ac69d6c-0b49-4562-be9d-fd5be294f550"
-      }
-    },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/5c21200b-82a6-4e1c-baca-485532c9f5eb"
-    }
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro", "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      "expo-secure-store",
+      ["expo-splash-screen", {
+        "image": "./assets/logo.png",
+        "imageWidth": 160,
+        "resizeMode": "contain",
+        "backgroundColor": "#F2EEE8",
+        "dark": { "backgroundColor": "#0F1114" }
+      }]
+    ],
+    "experiments": { "typedRoutes": true },
+    "extra": { "eas": { "projectId": "1ac69d6c-0b49-4562-be9d-fd5be294f550" } },
+    "runtimeVersion": { "policy": "appVersion" },
+    "updates": { "url": "https://u.expo.dev/5c21200b-82a6-4e1c-baca-485532c9f5eb" }
   }
 }
